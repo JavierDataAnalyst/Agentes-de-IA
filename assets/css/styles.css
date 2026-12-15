@@ -354,6 +354,19 @@ td.num { text-align: center; font-weight: 700; }
 footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0; font-size: 14px; color: var(--muted); }
 footer ul { padding-left: 18px; }
 
+/* Navegación entre hojas */
+.page-switch { display: flex; gap: 4px; margin-left: 16px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; }
+.page-switch a { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.page-switch a:hover { color: var(--text); }
+.page-switch a[aria-current="page"] { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow); }
+.page-link { display: block; padding: 8px 10px; margin-bottom: 4px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--accent-text); text-decoration: none; background: var(--accent-soft); }
+.page-link:hover { filter: brightness(.97); }
+
+/* Viñetas de resumen */
+.bullets { margin: 16px 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.bullets li { position: relative; padding: 10px 14px 10px 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.bullets li::before { content: ""; position: absolute; left: 15px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .layout { grid-template-columns: 1fr; }
@@ -374,6 +387,7 @@ footer ul { padding-left: 18px; }
   .tao-step { grid-template-columns: 1fr; gap: 2px; }
   .progress-track { width: 60px; }
   .brand small { display: none; }
+  .page-switch { display: none; }
   .decider .q-row { flex-direction: column; align-items: flex-start; }
   .module-head { gap: 12px; }
   .step-badge { width: 40px; height: 40px; font-size: 16px; }

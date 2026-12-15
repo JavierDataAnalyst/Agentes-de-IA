@@ -2,7 +2,7 @@
 Mejorar con confianza tus flujos de trabajo usando la tecnología adecuada; implementando potentes agentes donde se necesita inteligencia real y adaptación.
 
 > 🌐 **Versión web interactiva, paso a paso:** https://javierdataanalyst.github.io/Agentes-de-IA/
-> Incluye un simulador del ciclo TAO, un asistente para decidir si necesitas un agente, ejercicios y 74 tarjetas de repaso tipo Anki que cambian en cada visita. Es una guía educativa: explica cómo funcionan los agentes, no es un tutorial para desplegarlos.
+> Incluye un simulador del ciclo TAO, un asistente para decidir si necesitas un agente, ejercicios y más de 110 tarjetas de repaso tipo Anki que cambian en cada visita. Es una guía educativa: explica cómo funcionan los agentes, no es un tutorial para desplegarlos.
 
 ---
 
@@ -34,6 +34,10 @@ Mejorar con confianza tus flujos de trabajo usando la tecnología adecuada; impl
 14. [Barandillas: cómo reducir los riesgos](#14-barandillas-cómo-reducir-los-riesgos)
 15. [Buenas prácticas y responsabilidades](#15-buenas-prácticas-y-responsabilidades)
 16. [Glosario](#16-glosario)
+
+**Parte V · El agent harness** (hoja 2 de la web: [harness.html](https://javierdataanalyst.github.io/Agentes-de-IA/harness.html))
+
+17. [El agent harness: todo lo que rodea al modelo](#17-el-agent-harness-todo-lo-que-rodea-al-modelo)
 
 [Referencias](#referencias)
 
@@ -630,10 +634,52 @@ flowchart LR
 
 ---
 
+# Parte V · El agent harness
+
+## 17. El agent harness: todo lo que rodea al modelo
+
+> **Agente = Modelo + Harness.** El modelo razona; el harness le da un lugar donde actuar, recordar, comprobar resultados y seguir reglas. LangChain lo resume: *“si no eres el modelo, eres el harness”*.
+
+**Por qué hace falta.** Un modelo en bruto no guarda estado duradero, no ejecuta herramientas, no gestiona un contexto que crece ni se recupera de fallos. Sin harness es una llamada sin estado a una API.
+
+**Los cinco bloques**
+
+| Bloque | Qué hace |
+|---|---|
+| 🔧 Herramientas | Llama APIs, bases de datos y servicios externos. |
+| 🗄️ Memoria | Guarda contexto, historial y estado; permite retomar. |
+| ⚙️ Entorno de ejecución | Corre código, flujos y acciones (normalmente aislado). |
+| 🛡️ Barandillas | Aplica políticas, permisos y chequeos de seguridad. |
+| 📈 Observabilidad | Captura logs, trazas, métricas y resultados. |
+
+**Harness vs system prompt**
+- El system prompt le dice al modelo qué **hacer**; el harness controla qué **puede** hacer.
+- El prompt es parte del harness. Una regla en el prompt es una petición; una regla en el harness es una garantía.
+
+**Por dentro**
+- El bucle mínimo: llamar al modelo → interpretar la respuesta → ejecutar herramientas → devolver resultados → repetir.
+- Lo difícil viene después: desbordamiento de contexto, fallos de herramientas, pérdida de estado al reiniciar, permisos y trazabilidad.
+- El modelo no sabe que está dentro de un harness: **depurar un agente suele ser depurar el harness**.
+- Algunos modelos se posentrenan con su propio harness; cambiar de modelo suele implicar reescribir lógica del harness.
+
+**Casos de uso**
+- **Código:** archivos, git, terminal, tests, dependencias y reglas del proyecto (p. ej., Claude Code, Codex).
+- **Investigación:** búsqueda web, trazado de fuentes, notas, citas y troceado de documentos largos.
+- **Datos:** acceso a SQL y Python, contexto de esquemas antes de consultar y límites de permisos sobre producción.
+- **Empresa:** autenticación, auditoría, aprobaciones, control de acceso por roles (p. ej., AWS AgentCore, Microsoft Agent Framework).
+
+**Multiagente y MCP**
+- **Con supervisor:** un agente delega; los workers operan aislados; solo uno responde al usuario.
+- **En red:** los agentes se transfieren tareas entre sí; hay que elegir un agente inicial por defecto.
+- **MCP (Model Context Protocol):** el estándar actual para conectar modelos con herramientas y datos; el harness actúa como cliente de servidores MCP.
+
+---
+
 ## Referencias
 
 - DataCamp — curso *Introducción a los agentes de IA* (base de estas notas).
 - Wiesinger, J., Marlow, P. y Vuskovic, V. (s. f.). *Agents* (whitepaper de Google).
 - Yao, S. et al. (2022). *ReAct: Synergizing Reasoning and Acting in Language Models*.
+- DataCamp — artículo sobre *agent harness* y LangChain (base de la Parte V).
 
 > Notas personales de estudio: el contenido está redactado con mis propias palabras, ejemplos y analogías.

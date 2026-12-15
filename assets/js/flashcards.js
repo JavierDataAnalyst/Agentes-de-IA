@@ -94,5 +94,56 @@ window.FLASHCARDS = {
     { tipo: "Concepto", q: "¿Cuál es el orden de “empezar simple e iterar”?", a: "Prompt → flujo → agente con pocas herramientas → multiagente, midiendo antes de agregar complejidad." },
     { tipo: "Concepto", q: "¿Por qué importa conocer las limitaciones del modelo?", a: "Tiene fecha de corte y puede fallar con datos que no consultó; si necesitas datos actuales, dale una herramienta." },
     { tipo: "Analogía", q: "¿Qué dice la analogía del fabricante y el conductor?", a: "El fabricante pone frenos y cinturones (diseño y barandillas); el conductor respeta las señales (prompts y verificación). Se necesitan los dos." }
+  ],
+
+  /* ---------- Hoja 2 · El harness ---------- */
+  "h-1": [
+    { tipo: "Concepto", q: "¿Qué es un agent harness?", a: "El software que rodea al modelo: herramientas, memoria, estado, ejecución, barandillas y observabilidad." },
+    { tipo: "Fórmula", q: "Completa: Agente = … + …", a: "Agente = Modelo + Harness." },
+    { tipo: "Cita", q: "¿Cómo define LangChain el harness?", a: "“Si no eres el modelo, eres el harness.”" },
+    { tipo: "Concepto", q: "Nombra dos cosas que un modelo en bruto no puede hacer solo.", a: "Guardar estado duradero, ejecutar herramientas, gestionar un contexto que crece o recuperarse de fallos (cualquiera dos)." },
+    { tipo: "¿Verdadero o falso?", q: "“Sin harness, un modelo es una llamada sin estado a una API.”", a: "Verdadero: entra texto, sale texto y no recuerda nada." },
+    { tipo: "Analogía", q: "En la analogía del caballo, ¿qué es el harness?", a: "Los arreos, riendas y carreta: vuelven útil y controlable la fuerza del caballo (el modelo)." }
+  ],
+  "h-2": [
+    { tipo: "Concepto", q: "¿Cuáles son los cinco bloques del harness?", a: "Herramientas, memoria, entorno de ejecución, barandillas y observabilidad." },
+    { tipo: "Concepto", q: "¿Qué hace el bloque de memoria?", a: "Guarda contexto, historial y estado; decide qué entra en la ventana de contexto y permite retomar tras un reinicio." },
+    { tipo: "Concepto", q: "¿Qué hace el entorno de ejecución?", a: "Corre código, flujos y acciones, normalmente en un espacio aislado (sandbox)." },
+    { tipo: "Concepto", q: "¿Qué captura la observabilidad?", a: "Logs, trazas, métricas y resultados: qué hizo el agente y por qué." },
+    { tipo: "Caso", q: "Un agente necesita aprobación humana antes de pagar. ¿Qué bloque lo impone?", a: "Las barandillas (políticas, permisos y chequeos)." },
+    { tipo: "¿Verdadero o falso?", q: "“La comunicación entre el modelo y los bloques va en un solo sentido.”", a: "Falso: el modelo pide, el harness ejecuta y le devuelve el resultado (ida y vuelta)." }
+  ],
+  "h-3": [
+    { tipo: "Comparación", q: "En una frase: ¿system prompt vs harness?", a: "El system prompt le dice al modelo qué hacer; el harness controla qué puede hacer." },
+    { tipo: "Concepto", q: "¿El system prompt es parte del harness?", a: "Sí: es uno de los insumos que el harness le entrega al modelo." },
+    { tipo: "Comparación", q: "¿Por qué una regla en el harness es más fuerte que una en el prompt?", a: "La del prompt es texto que el modelo puede ignorar (petición); la del harness es código que se cumple siempre (garantía)." },
+    { tipo: "Caso", q: "Tienes un system prompt excelente y ningún harness. ¿Qué tienes?", a: "Una llamada sin estado a la API, no un agente." },
+    { tipo: "Analogía", q: "En la analogía del conductor, ¿qué es el harness?", a: "El auto: frenos, limitador, GPS y caja negra. El prompt son las indicaciones verbales al conductor." }
+  ],
+  "h-4": [
+    { tipo: "Concepto", q: "¿Cuáles son los pasos del bucle mínimo de un harness?", a: "Llamar al modelo, interpretar la respuesta, ejecutar las herramientas, devolver resultados y repetir hasta que no pida más." },
+    { tipo: "Concepto", q: "Nombra los cinco problemas difíciles de construir un harness.", a: "Desbordamiento de contexto, fallos de herramientas, pérdida de estado al reiniciar, permisos y trazabilidad." },
+    { tipo: "¿Verdadero o falso?", q: "“El modelo sabe que está dentro de un harness.”", a: "Falso: solo ve el contexto que le dan; no conoce el sistema que lo rodea." },
+    { tipo: "Concepto", q: "¿Por qué depurar un agente suele ser depurar el harness?", a: "Porque el modelo no sabe que el harness existe y no puede explicar fallos que ocurren fuera de su contexto." },
+    { tipo: "Caso", q: "¿Por qué cambiar de modelo puede costar más que cambiar una configuración?", a: "Algunos modelos se posentrenan con su propio harness; cambiar suele implicar reescribir lógica del harness." },
+    { tipo: "Concepto", q: "¿Por qué los harnesses de código abierto crecen en vez de reducirse?", a: "Porque el trabajo posterior al bucle (contexto, fallos, estado, permisos, trazas) siempre lleva más de lo previsto." }
+  ],
+  "h-5": [
+    { tipo: "Caso", q: "¿Qué necesita el harness de un agente de código?", a: "Archivos, contexto de git, terminal, ejecución de tests, instalación de dependencias y reglas del proyecto." },
+    { tipo: "Caso", q: "¿En qué detalles se nota un buen harness de código?", a: "Cómo se recupera de un test fallido, si puede deshacer una mala edición y cómo expone el historial de git." },
+    { tipo: "Caso", q: "¿Qué gestiona el harness en un agente de investigación?", a: "Cómo se guardan resultados, cómo se atribuyen fuentes y cómo se trocean documentos largos para no llenar el contexto." },
+    { tipo: "Caso", q: "¿Qué es el contexto de esquemas y por qué importa en datos?", a: "Saber qué tablas y columnas existen antes de escribir SQL; sin él, el agente inventa nombres." },
+    { tipo: "Caso", q: "¿Por qué los permisos son cruciales en un agente de datos?", a: "Porque puede tocar datos de producción: conviene solo lectura o acceso limitado." },
+    { tipo: "Caso", q: "¿Qué capa extra añaden los flujos empresariales?", a: "Autenticación, logs de auditoría, flujos de aprobación, control de acceso por roles y conexión con sistemas internos." },
+    { tipo: "Ejemplo", q: "Nombra dos harnesses gestionados para empresa.", a: "AWS AgentCore (identidad, VPC, observabilidad) y Microsoft Agent Framework (Azure / .NET)." }
+  ],
+  "h-6": [
+    { tipo: "Concepto", q: "En multiagente con supervisor, ¿cuántos agentes responden al usuario?", a: "Solo uno: el supervisor. Los workers operan aislados." },
+    { tipo: "Concepto", q: "¿Cómo se reparten las tareas en un multiagente en red?", a: "Los agentes se transfieren tareas entre sí." },
+    { tipo: "Concepto", q: "¿Qué hay que definir sí o sí en un sistema en red?", a: "Un agente inicial por defecto que reciba el pedido." },
+    { tipo: "Comparación", q: "¿Riesgo típico del supervisor vs de la red?", a: "Supervisor: cuello de botella. Red: difícil de rastrear y traspasos en círculo." },
+    { tipo: "Concepto", q: "¿Qué es MCP?", a: "Model Context Protocol: el estándar actual para conectar modelos con herramientas y fuentes de datos." },
+    { tipo: "Concepto", q: "En MCP, ¿quién es servidor y quién cliente?", a: "El servidor MCP expone herramientas o datos; el harness es el cliente que se las ofrece al modelo." },
+    { tipo: "Analogía", q: "¿Con qué se compara MCP?", a: "Con el USB-C: un mismo conector para muchas herramientas." }
   ]
 };

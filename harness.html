@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent harness · Agentes de IA</title>
+  <meta name="description" content="Qué es un agent harness, sus cinco bloques, en qué se diferencia de un system prompt y cómo cambia según el tipo de agente. Resumen en español con tarjetas de repaso.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5' stroke-dasharray='5 3'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="d-arrow"/>
+    </marker>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Abrir el índice">☰</button>
+  <a class="brand" href="#inicio">
+    <span class="brand-mark">↻</span>
+    <span>Agentes de IA<small>Hoja 2 · El harness</small></span>
+  </a>
+  <nav class="page-switch" aria-label="Hojas de la guía">
+    <a href="index.html">1 · Fundamentos</a>
+    <a href="harness.html" aria-current="page">2 · Harness</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="progress-pill" title="Pasos completados en esta hoja">
+    <span>Progreso</span>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <span id="progress-label">0/6</span>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Cambiar tema claro u oscuro">🌙</button>
+</header>
+<div class="scroll-bar"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Índice">
+    <h4>Hojas</h4>
+    <a class="page-link" href="index.html">← Hoja 1 · Fundamentos</a>
+    <h4>Empezar</h4>
+    <a class="nav-link" href="#inicio"><span class="nav-num"><span>★</span></span>Inicio</a>
+    <h4>Entender</h4>
+    <a class="nav-link" href="#h-1"><span class="nav-num"><span>1</span></span>¿Qué es un harness?</a>
+    <a class="nav-link" href="#h-2"><span class="nav-num"><span>2</span></span>Los cinco bloques</a>
+    <a class="nav-link" href="#h-3"><span class="nav-num"><span>3</span></span>Harness vs system prompt</a>
+    <h4>Profundizar</h4>
+    <a class="nav-link" href="#h-4"><span class="nav-num"><span>4</span></span>Por dentro: el bucle</a>
+    <a class="nav-link" href="#h-5"><span class="nav-num"><span>5</span></span>Casos de uso</a>
+    <a class="nav-link" href="#h-6"><span class="nav-num"><span>6</span></span>Multiagente y MCP</a>
+    <h4>Consulta</h4>
+    <a class="nav-link" href="#glosario"><span class="nav-num"><span>A</span></span>Glosario</a>
+  </nav>
+
+  <main>
+    <div class="content">
+
+      <!-- ================= INICIO ================= -->
+      <section id="inicio" class="hero">
+        <div>
+          <div class="eyebrow">Hoja 2 · resumen de estudio</div>
+          <h1>El <em>harness</em>: todo lo que rodea al modelo</h1>
+          <p class="lead">El modelo razona; el harness le da un lugar donde actuar, recordar, comprobar resultados y seguir reglas. Resumen en viñetas, con diagramas, preguntas y tarjetas de repaso.</p>
+          <div class="callout definition" style="margin-top:20px">
+            <span class="ico">🧮</span>
+            <p><b>Agente = Modelo + Harness</b></p>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="#h-1">Empezar →</a>
+            <a class="btn" href="index.html">Volver a la hoja 1</a>
+          </div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 300 300" role="img" aria-label="El modelo en el centro, rodeado por el harness">
+          <circle class="ring" cx="150" cy="150" r="110"/>
+          <circle class="core" cx="150" cy="150" r="48"/>
+          <text class="d-text" x="150" y="144">🧠 Modelo</text>
+          <text class="d-small" x="150" y="163">razona</text>
+          <circle class="node" cx="150" cy="40" r="35"/><text class="d-small" x="150" y="40">🔧 Tools</text>
+          <circle class="node" cx="254.6" cy="116" r="35"/><text class="d-small" x="254.6" y="116">🗄️ Memoria</text>
+          <circle class="node" cx="214.7" cy="239" r="35"/><text class="d-small" x="214.7" y="239">⚙️ Ejecución</text>
+          <circle class="node" cx="85.3" cy="239" r="35"/><text class="d-small" x="85.3" y="239">📈 Observ.</text>
+          <circle class="node" cx="45.4" cy="116" r="35"/><text class="d-small" x="45.4" y="116">🛡️ Reglas</text>
+        </svg>
+      </section>
+
+      <div class="roadmap">
+        <a class="stage" href="#h-1"><span class="tag">Pasos 1–3</span><strong>Entender</strong><p>Qué es, sus cinco bloques y en qué se diferencia del prompt.</p></a>
+        <a class="stage" href="#h-4"><span class="tag">Paso 4</span><strong>Por dentro</strong><p>El bucle básico y lo que lo vuelve difícil.</p></a>
+        <a class="stage" href="#h-5"><span class="tag">Paso 5</span><strong>Casos de uso</strong><p>Código, investigación, datos y empresa.</p></a>
+        <a class="stage" href="#h-6"><span class="tag">Paso 6</span><strong>Multiagente</strong><p>Supervisor, red y el protocolo MCP.</p></a>
+      </div>
+
+      <!-- ================= PASO 1 ================= -->
+      <section class="module" id="h-1" data-step>
+        <div class="module-head">
+          <div class="step-badge">1</div>
+          <div>
+            <div class="kicker">Entender</div>
+            <h2>¿Qué es un agent harness?</h2>
+            <p>La capa de software que convierte un modelo en un sistema que actúa.</p>
+          </div>
+        </div>
+
+        <div class="callout definition">
+          <span class="ico">📌</span>
+          <p><b>Un agent harness es el software que rodea a un modelo de lenguaje:</b> herramientas, memoria, estado, ejecución, guardarraíles (barandillas) y observabilidad. LangChain lo resume así: <i>“si no eres el modelo, eres el harness”</i>.</p>
+        </div>
+
+        <ul class="bullets">
+          <li><b>El modelo razona;</b> el harness le da dónde <b>actuar</b>, <b>recordar</b>, <b>comprobar resultados</b> y <b>seguir reglas</b>.</li>
+          <li>Es la evolución de lo que en la hoja 1 llamamos <a href="index.html#paso-3">capa de orquestación</a>, más todo lo operativo: permisos, fallos, registros.</li>
+          <li>Sin harness, un modelo es una <b>llamada sin estado</b> a una API: entra texto, sale texto, y olvida todo.</li>
+        </ul>
+
+        <h3>Por qué un modelo “en bruto” no basta</h3>
+        <p>Cuando le pides trabajo de varios pasos, un modelo solo, por sí mismo:</p>
+        <div class="grid-2">
+          <div class="card bad"><div class="ico">🧠</div><h4>No guarda estado duradero</h4><p>Cada llamada empieza de cero; lo que no se le vuelve a enviar, no existe.</p></div>
+          <div class="card bad"><div class="ico">🔌</div><h4>No ejecuta herramientas</h4><p>Puede <i>pedir</i> una herramienta, pero alguien tiene que ejecutarla y devolverle el resultado.</p></div>
+          <div class="card bad"><div class="ico">📚</div><h4>No gestiona un contexto que crece</h4><p>La ventana de contexto se llena; decidir qué recortar o resumir es trabajo del harness.</p></div>
+          <div class="card bad"><div class="ico">💥</div><h4>No se recupera de fallos</h4><p>Si una herramienta falla, no reintenta ni cambia de plan sin ayuda.</p></div>
+        </div>
+
+        <div class="callout analogy"><span class="ico">🐎</span><p><b>Analogía:</b> la palabra <i>harness</i> significa “arnés” o “arreos”: lo que se le pone al caballo para que su fuerza mueva una carreta en la dirección correcta. El caballo (modelo) pone la fuerza; los arreos, las riendas y la carreta (harness) la vuelven útil y controlable.</p></div>
+
+        <div class="quiz">
+          <div class="q">Según la definición de LangChain, ¿qué es el harness?</div>
+          <div class="opts">
+            <button data-why="No: el prompt es solo una parte; el harness es mucho más amplio.">El system prompt del agente.</button>
+            <button data-ok data-why="¡Correcto! Todo lo que no es el modelo (herramientas, memoria, estado, reglas, registros) es harness.">Todo lo que rodea al modelo y no es el modelo.</button>
+            <button data-why="No: el harness no reemplaza al modelo, lo rodea.">Un modelo más pequeño que vigila al principal.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#h-2">Siguiente: los cinco bloques →</a>
+        </div>
+      </section>
+
+      <!-- ================= PASO 2 ================= -->
+      <section class="module" id="h-2" data-step>
+        <div class="module-head">
+          <div class="step-badge">2</div>
+          <div>
+            <div class="kicker">Entender</div>
+            <h2>Los cinco bloques del harness</h2>
+            <p>Las piezas que rodean al modelo y se comunican con él en ambos sentidos.</p>
+          </div>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 760 400" role="img" aria-label="El modelo en el centro conectado con cinco bloques: herramientas, memoria, entorno de ejecución, barandillas y observabilidad, todos dentro del harness">
+            <rect class="d-frame" x="10" y="10" width="740" height="380" rx="26"/>
+            <text class="d-label" x="30" y="36">HARNESS</text>
+
+            <circle class="d-world" cx="380" cy="200" r="66"/>
+            <text class="d-text" x="380" y="192">🧠 Modelo</text>
+            <text class="d-small" x="380" y="212">(LLM)</text>
+
+            <rect class="d-box" x="60" y="54" width="200" height="72" rx="12"/>
+            <text class="d-text" x="160" y="80">🔧 1 · Herramientas</text>
+            <text class="d-small" x="160" y="102">APIs, bases de datos, servicios</text>
+
+            <rect class="d-box" x="500" y="54" width="200" height="72" rx="12"/>
+            <text class="d-text" x="600" y="80">🗄️ 2 · Memoria</text>
+            <text class="d-small" x="600" y="102">contexto, historial y estado</text>
+
+            <rect class="d-box" x="540" y="168" width="196" height="72" rx="12"/>
+            <text class="d-text" x="638" y="194">⚙️ 3 · Ejecución</text>
+            <text class="d-small" x="638" y="216">código, flujos y acciones</text>
+
+            <rect class="d-guard" x="24" y="168" width="196" height="72" rx="12"/>
+            <text class="d-text" x="122" y="194">🛡️ 4 · Barandillas</text>
+            <text class="d-small" x="122" y="216">políticas, permisos, chequeos</text>
+
+            <rect class="d-accent" x="280" y="300" width="200" height="72" rx="12"/>
+            <text class="d-text" x="380" y="326">📈 5 · Observabilidad</text>
+            <text class="d-small" x="380" y="348">logs, trazas, métricas</text>
+
+            <line class="d-line" x1="262" y1="118" x2="328" y2="160" marker-end="url(#ar)" marker-start="url(#ar)"/>
+            <line class="d-line" x1="498" y1="118" x2="432" y2="160" marker-end="url(#ar)" marker-start="url(#ar)"/>
+            <line class="d-line" x1="538" y1="204" x2="448" y2="204" marker-end="url(#ar)" marker-start="url(#ar)"/>
+            <line class="d-line" x1="222" y1="204" x2="312" y2="204" marker-end="url(#ar)" marker-start="url(#ar)"/>
+            <line class="d-line" x1="380" y1="268" x2="380" y2="298" marker-end="url(#ar)" marker-start="url(#ar)"/>
+          </svg>
+          <figcaption>Redibujado a partir del esquema “What is an agent harness?”: el modelo al centro y cinco bloques a su alrededor.</figcaption>
+        </figure>
+
+        <div class="grid-3">
+          <div class="card"><div class="ico">🔧</div><h4>1 · Herramientas</h4>
+            <ul><li>Llama APIs, bases de datos y servicios externos.</li><li>Define qué herramientas existen y cómo se describen al modelo.</li><li>Ejecuta la llamada y devuelve el resultado.</li></ul></div>
+          <div class="card"><div class="ico">🗄️</div><h4>2 · Memoria</h4>
+            <ul><li>Guarda contexto, historial y estado.</li><li>Decide qué entra en la ventana de contexto y qué se resume.</li><li>Permite retomar una tarea tras un reinicio.</li></ul></div>
+          <div class="card"><div class="ico">⚙️</div><h4>3 · Entorno de ejecución</h4>
+            <ul><li>Corre código, flujos y acciones.</li><li>Suele ser un espacio aislado (<i>sandbox</i>).</li><li>Ej.: terminal, intérprete de Python, navegador.</li></ul></div>
+          <div class="card"><div class="ico">🛡️</div><h4>4 · Barandillas</h4>
+            <ul><li>Aplica políticas, permisos y chequeos de seguridad.</li><li>Decide qué acciones necesitan aprobación humana.</li><li>Ver <a href="index.html#paso-8">barandillas en la hoja 1</a>.</li></ul></div>
+          <div class="card"><div class="ico">📈</div><h4>5 · Observabilidad</h4>
+            <ul><li>Captura logs, trazas, métricas y resultados.</li><li>Permite saber <i>qué</i> hizo el agente y <i>por qué</i>.</li><li>Base para depurar y auditar.</li></ul></div>
+          <div class="card"><div class="ico">🧠</div><h4>El modelo (no es harness)</h4>
+            <ul><li>Lee el contexto que le dan.</li><li>Razona y decide el siguiente paso.</li><li>A veces responde con una llamada a herramienta.</li></ul></div>
+        </div>
+
+        <div class="callout key"><span class="ico">💡</span><p>Las flechas van en <b>ambos sentidos</b>: el modelo pide, el harness ejecuta y le devuelve lo que pasó. Esa ida y vuelta es el ciclo <a href="index.html#paso-5">TAO</a> visto desde la ingeniería.</p></div>
+
+        <div class="quiz">
+          <div class="q">Un agente debe guardar en qué paso iba para continuar después de un reinicio. ¿Qué bloque se encarga?</div>
+          <div class="opts">
+            <button data-why="No: la observabilidad registra lo que pasó para revisarlo, pero no es la que restaura el trabajo.">Observabilidad.</button>
+            <button data-ok data-why="¡Correcto! La memoria guarda contexto, historial y estado, y permite retomar.">Memoria.</button>
+            <button data-why="No: las barandillas controlan permisos y políticas, no el estado de la tarea.">Barandillas.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#h-3">Siguiente: harness vs system prompt →</a>
+        </div>
+      </section>
+
+      <!-- ================= PASO 3 ================= -->
+      <section class="module" id="h-3" data-step>
+        <div class="module-head">
+          <div class="step-badge">3</div>
+          <div>
+            <div class="kicker">Entender</div>
+            <h2>Harness vs system prompt</h2>
+            <p>La confusión más común: creer que un buen prompt ya es un agente.</p>
+          </div>
+        </div>
+
+        <div class="callout definition">
+          <span class="ico">🎯</span>
+          <p><b>El system prompt le dice al modelo qué <i>hacer</i>. El harness controla qué <i>puede</i> hacer.</b></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>System prompt</th><th>Agent harness</th></tr></thead>
+            <tbody>
+              <tr><td><b>Qué es</b></td><td>Una instrucción que el modelo lee al principio.</td><td>La capa de software que rodea al modelo.</td></tr>
+              <tr><td><b>Controla</b></td><td>Rol, tono, reglas escritas.</td><td>Herramientas, estado, permisos y manejo de fallos.</td></tr>
+              <tr><td><b>Naturaleza</b></td><td>Texto: el modelo puede ignorarlo o malinterpretarlo.</td><td>Código: un permiso denegado se cumple siempre.</td></tr>
+              <tr><td><b>Sin el otro</b></td><td>Un prompt pulido sin harness = una llamada sin estado a la API.</td><td>Un harness sin buen prompt = un sistema que actúa sin rumbo claro.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="bullets">
+          <li>El system prompt <b>es parte</b> del harness: es uno de los insumos que el harness le entrega al modelo.</li>
+          <li>Una regla en el prompt (“no borres archivos”) es una <b>petición</b>; una regla en el harness (la herramienta de borrar no existe o pide aprobación) es una <b>garantía</b>.</li>
+          <li>El harness es lo que <b>convierte un prompt en un sistema</b>.</li>
+        </ul>
+
+        <div class="callout analogy"><span class="ico">🚗</span><p><b>Analogía:</b> el system prompt es lo que le explicas a un conductor nuevo (“maneja con cuidado, no pases de 80”). El harness es el auto: tiene frenos, limitador de velocidad, GPS y caja negra. Uno <i>pide</i>, el otro <i>hace cumplir</i> y deja registro.</p></div>
+
+        <div class="quiz">
+          <div class="q">Quieres asegurarte de que el agente nunca envíe correos sin aprobación. ¿Dónde lo pones?</div>
+          <div class="opts">
+            <button data-why="Ayuda, pero no basta: el modelo podría ignorar o malinterpretar el texto.">Solo en el system prompt.</button>
+            <button data-ok data-why="¡Correcto! Una regla en el harness (aprobación obligatoria) se cumple aunque el modelo se equivoque.">En el harness, como un permiso que exige aprobación humana.</button>
+            <button data-why="No: el modelo no sabe que existe un harness ni lo controla.">Le pides al modelo que se vigile a sí mismo.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#h-4">Siguiente: por dentro →</a>
+        </div>
+      </section>
+
+      <!-- ================= PASO 4 ================= -->
+      <section class="module" id="h-4" data-step>
+        <div class="module-head">
+          <div class="step-badge">4</div>
+          <div>
+            <div class="kicker">Profundizar</div>
+            <h2>Por dentro: el bucle y lo que lo vuelve difícil</h2>
+            <p>Hacer uno desde cero es posible; hacerlo robusto es otra historia.</p>
+          </div>
+        </div>
+
+        <h3>El bucle mínimo</h3>
+        <p>En su forma más simple, un harness repite cinco pasos hasta que el modelo responde sin pedir herramientas:</p>
+        <figure class="diagram">
+          <svg viewBox="0 -16 760 186" role="img" aria-label="Bucle: llamar al modelo, interpretar la respuesta, ejecutar herramientas, devolver resultados y repetir">
+            <rect class="d-accent" x="10" y="40" width="130" height="60" rx="12"/><text class="d-text" x="75" y="64">1 · Llamar</text><text class="d-small" x="75" y="84">al modelo</text>
+            <rect class="d-box" x="160" y="40" width="130" height="60" rx="12"/><text class="d-text" x="225" y="64">2 · Interpretar</text><text class="d-small" x="225" y="84">su respuesta</text>
+            <rect class="d-box" x="310" y="40" width="130" height="60" rx="12"/><text class="d-text" x="375" y="64">3 · Ejecutar</text><text class="d-small" x="375" y="84">las herramientas</text>
+            <rect class="d-box" x="460" y="40" width="130" height="60" rx="12"/><text class="d-text" x="525" y="64">4 · Devolver</text><text class="d-small" x="525" y="84">los resultados</text>
+            <rect class="d-box" x="610" y="40" width="140" height="60" rx="12" style="fill:var(--ok-soft)"/><text class="d-text" x="680" y="64">✅ Respuesta</text><text class="d-small" x="680" y="84">si no pide más</text>
+            <line class="d-line" x1="140" y1="70" x2="158" y2="70" marker-end="url(#ar)"/>
+            <line class="d-line" x1="290" y1="70" x2="308" y2="70" marker-end="url(#ar)"/>
+            <line class="d-line" x1="440" y1="70" x2="458" y2="70" marker-end="url(#ar)"/>
+            <path class="d-line dash" d="M525,100 V140 H75 V102" marker-end="url(#ar)"/>
+            <text class="d-label" x="230" y="158">5 · repetir mientras pida herramientas</text>
+            <path class="d-line ok" d="M290,52 C 420,0 560,0 640,38" marker-end="url(#ar)"/>
+            <text class="d-label" x="400" y="-4" style="fill:var(--ok)">no pidió herramientas</text>
+          </svg>
+          <figcaption>Ese bucle cabe en unas decenas de líneas y se arma en una tarde. Lo difícil es todo lo demás.</figcaption>
+        </figure>
+
+        <h3>Lo difícil viene después</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problema</th><th>Qué pasa</th><th>Qué debe hacer el harness</th></tr></thead>
+            <tbody>
+              <tr><td><b>Desbordamiento de contexto</b></td><td>El historial ya no cabe en la ventana del modelo.</td><td>Resumir, recortar o guardar fuera y traer solo lo relevante.</td></tr>
+              <tr><td><b>Fallos de herramientas</b></td><td>Una API responde error o tarda demasiado.</td><td>Reintentar, devolver el error al modelo o cambiar de camino.</td></tr>
+              <tr><td><b>Pérdida de estado</b></td><td>El proceso se reinicia a mitad de tarea.</td><td>Guardar puntos de control y poder retomar.</td></tr>
+              <tr><td><b>Permisos</b></td><td>El modelo pide una acción riesgosa.</td><td>Bloquear, limitar o pedir aprobación humana.</td></tr>
+              <tr><td><b>Trazabilidad</b></td><td>Algo salió mal y nadie sabe por qué.</td><td>Registrar cada paso: entrada, decisión, herramienta, resultado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="bullets">
+          <li>Ese trabajo “posterior” <b>siempre lleva más de lo previsto</b>.</li>
+          <li>Por eso los harnesses de código abierto <b>no paran de crecer</b> en vez de simplificarse.</li>
+        </ul>
+
+        <h3>¿El modelo sabe que está dentro de un harness?</h3>
+        <ul class="bullets">
+          <li><b>No explícitamente.</b> Solo ve el contexto que le dan, genera una respuesta y a veces pide una herramienta.</li>
+          <li>Algunos harnesses le describen las herramientas en el system prompt, pero el modelo no “ve” el sistema que lo rodea.</li>
+          <li><b>Consecuencia:</b> cuando algo se rompe, el modelo a menudo no puede explicar por qué. <b>Depurar un agente suele ser depurar el harness, no el modelo.</b></li>
+        </ul>
+
+        <h3>La elección del modelo pesa más de lo que parece</h3>
+        <ul class="bullets">
+          <li>Algunos modelos punteros de código se <b>posentrenan con su propio harness en el bucle</b>; usarlos en otro harness puede dejar rendimiento sobre la mesa.</li>
+          <li>Heurística: si el equipo se compromete con una familia de modelos, la lista corta de harnesses <b>casi se elige sola</b>.</li>
+          <li>Cambiar de modelo después suele implicar <b>reescribir lógica del harness</b>, no solo cambiar una configuración.</li>
+        </ul>
+
+        <div class="callout analogy"><span class="ico">🎮</span><p><b>Analogía:</b> un piloto de Fórmula 1 entrena con su propio equipo: sus ingenieros, su radio, su volante. Puedes subirlo a otro auto y seguirá manejando bien, pero no rendirá igual hasta que todo se ajuste a él.</p></div>
+
+        <div class="quiz">
+          <div class="q">Un agente falla y le preguntas al modelo por qué. Responde algo sin sentido. ¿Qué es lo más probable?</div>
+          <div class="opts">
+            <button data-why="No necesariamente: el modelo solo ve el contexto que recibe.">El modelo es malo y hay que cambiarlo.</button>
+            <button data-ok data-why="¡Correcto! El modelo no sabe que el harness existe; la causa suele estar en el harness (contexto, herramientas, estado).">El problema está en el harness, que el modelo no puede ver.</button>
+            <button data-why="No: el modelo no tiene acceso a los registros del harness a menos que se los den.">El modelo está ocultando los registros.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#h-5">Siguiente: casos de uso →</a>
+        </div>
+      </section>
+
+      <!-- ================= PASO 5 ================= -->
+      <section class="module" id="h-5" data-step>
+        <div class="module-head">
+          <div class="step-badge">5</div>
+          <div>
+            <div class="kicker">Profundizar</div>
+            <h2>Casos de uso: el harness cambia según el trabajo</h2>
+            <p>Los mismos bloques, en distinta mezcla. No son estándares formales, sino formas prácticas de verlo.</p>
+          </div>
+        </div>
+
+        <div class="segmented" data-tabs role="tablist" aria-label="Tipos de harness">
+          <button role="tab" data-panel="u-code" aria-selected="true">💻 Código</button>
+          <button role="tab" data-panel="u-res">🔎 Investigación</button>
+          <button role="tab" data-panel="u-data">📊 Datos</button>
+          <button role="tab" data-panel="u-ent">🏢 Empresa</button>
+        </div>
+
+        <div class="panel card" id="u-code">
+          <h4>Agentes de código</h4>
+          <ul>
+            <li><b>Necesitan:</b> acceso a archivos, contexto de git, terminal, ejecución de tests, instalación de dependencias y reglas del proyecto.</li>
+            <li>Es donde el harness <b>se hace más visible</b>. Ej.: Claude Code y Codex se apoyan mucho en código de harness, no en una API de modelo desnuda.</li>
+            <li>La diferencia entre uno bueno y uno mediocre está en los detalles: <b>cómo se recupera de un test fallido</b>, si puede <b>deshacer una mala edición</b>, cómo expone el <b>historial de git</b> al modelo.</li>
+          </ul>
+        </div>
+        <div class="panel card" id="u-res" hidden>
+          <h4>Agentes de investigación</h4>
+          <ul>
+            <li><b>Necesitan:</b> búsqueda web, trazado de fuentes, toma de notas, gestión de citas y resúmenes.</li>
+            <li>El harness decide <b>cómo se guardan</b> los resultados de búsqueda y <b>cómo se atribuyen</b> las fuentes.</li>
+            <li>Trocea y descarga documentos largos para <b>no consumir toda la ventana de contexto</b> de una vez.</li>
+          </ul>
+        </div>
+        <div class="panel card" id="u-data" hidden>
+          <h4>Agentes de análisis de datos ⭐</h4>
+          <ul>
+            <li><b>Necesitan:</b> acceso a conjuntos de datos, bases SQL y un entorno de ejecución de Python.</li>
+            <li><b>Contexto de esquemas:</b> saber qué tablas y columnas existen <i>antes</i> de escribir una consulta (si no, inventa nombres).</li>
+            <li><b>Límites de permisos:</b> cruciales cuando el agente puede tocar datos de producción (p. ej., solo lectura, solo ciertas tablas).</li>
+          </ul>
+        </div>
+        <div class="panel card" id="u-ent" hidden>
+          <h4>Flujos empresariales ⭐</h4>
+          <ul>
+            <li><b>Agregan otra capa:</b> autenticación, logs de auditoría, flujos de aprobación, control de acceso por roles y conexión con sistemas internos.</li>
+            <li><b>AWS AgentCore:</b> ejemplo gestionado con identidad, redes VPC y observabilidad incluidas.</li>
+            <li><b>Microsoft Agent Framework:</b> terreno similar para equipos en Azure o .NET.</li>
+          </ul>
+        </div>
+
+        <h3>¿Qué bloque “presiona” más cada caso?</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Caso</th><th>🔧 Herram.</th><th>🗄️ Memoria</th><th>⚙️ Ejecución</th><th>🛡️ Barandillas</th><th>📈 Observ.</th></tr></thead>
+            <tbody>
+              <tr><td><b>Código</b></td><td>Alta</td><td>Media</td><td><b>Muy alta</b></td><td>Media</td><td>Media</td></tr>
+              <tr><td><b>Investigación</b></td><td>Alta</td><td><b>Muy alta</b></td><td>Baja</td><td>Baja</td><td>Media</td></tr>
+              <tr><td><b>Datos</b></td><td>Alta</td><td>Media</td><td>Alta</td><td><b>Muy alta</b></td><td>Media</td></tr>
+              <tr><td><b>Empresa</b></td><td>Media</td><td>Media</td><td>Media</td><td><b>Muy alta</b></td><td><b>Muy alta</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Esta tabla es una lectura personal para estudiar, no una medición.</p>
+
+        <div class="quiz">
+          <div class="q">Un agente de datos escribe SQL con columnas que no existen. ¿Qué le falta al harness?</div>
+          <div class="opts">
+            <button data-ok data-why="¡Correcto! Debe darle el esquema (tablas y columnas) antes de que escriba la consulta.">Contexto de esquemas.</button>
+            <button data-why="No: más búsqueda web no le dice qué columnas tiene tu base.">Búsqueda web.</button>
+            <button data-why="No: la auditoría registra, pero no evita el error.">Logs de auditoría.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#h-6">Siguiente: multiagente y MCP →</a>
+        </div>
+      </section>
+
+      <!-- ================= PASO 6 ================= -->
+      <section class="module" id="h-6" data-step>
+        <div class="module-head">
+          <div class="step-badge">6</div>
+          <div>
+            <div class="kicker">Profundizar</div>
+            <h2>Multiagente y MCP</h2>
+            <p>Cuando el harness coordina varios agentes, y el estándar para conectarles herramientas.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <figure class="diagram" style="margin:0">
+            <svg viewBox="0 0 360 210" role="img" aria-label="Multiagente con supervisor: el usuario habla solo con el supervisor, que delega en tres workers aislados">
+              <rect class="d-box" x="130" y="6" width="100" height="34" rx="10" style="fill:var(--warn-soft)"/><text class="d-text" x="180" y="23">👤 Usuario</text>
+              <line class="d-line" x1="180" y1="40" x2="180" y2="66" marker-end="url(#ar)" marker-start="url(#ar)"/>
+              <rect class="d-accent" x="120" y="68" width="120" height="44" rx="12"/><text class="d-text" x="180" y="90">Supervisor</text>
+              <line class="d-line" x1="150" y1="112" x2="62" y2="156" marker-end="url(#ar)"/>
+              <line class="d-line" x1="180" y1="112" x2="180" y2="156" marker-end="url(#ar)"/>
+              <line class="d-line" x1="210" y1="112" x2="298" y2="156" marker-end="url(#ar)"/>
+              <rect class="d-box" x="14" y="158" width="96" height="38" rx="10"/><text class="d-small" x="62" y="177">Worker A</text>
+              <rect class="d-box" x="132" y="158" width="96" height="38" rx="10"/><text class="d-small" x="180" y="177">Worker B</text>
+              <rect class="d-box" x="250" y="158" width="96" height="38" rx="10"/><text class="d-small" x="298" y="177">Worker C</text>
+            </svg>
+            <figcaption><b>Con supervisor:</b> uno delega; los demás trabajan aislados.</figcaption>
+          </figure>
+          <figure class="diagram" style="margin:0">
+            <svg viewBox="0 0 360 210" role="img" aria-label="Multiagente en red: un agente inicial por defecto recibe el pedido y los agentes se transfieren tareas entre sí">
+              <rect class="d-box" x="6" y="86" width="74" height="34" rx="10" style="fill:var(--warn-soft)"/><text class="d-small" x="43" y="103">👤 Usuario</text>
+              <line class="d-line" x1="80" y1="103" x2="118" y2="103" marker-end="url(#ar)"/>
+              <rect class="d-accent" x="120" y="82" width="96" height="42" rx="10"/><text class="d-small" x="168" y="97">Agente inicial</text><text class="d-small" x="168" y="112">(por defecto)</text>
+              <rect class="d-box" x="256" y="20" width="92" height="38" rx="10"/><text class="d-small" x="302" y="39">Agente B</text>
+              <rect class="d-box" x="256" y="150" width="92" height="38" rx="10"/><text class="d-small" x="302" y="169">Agente C</text>
+              <line class="d-line" x1="216" y1="92" x2="254" y2="50" marker-end="url(#ar)" marker-start="url(#ar)"/>
+              <line class="d-line" x1="216" y1="114" x2="254" y2="158" marker-end="url(#ar)" marker-start="url(#ar)"/>
+              <line class="d-line" x1="302" y1="58" x2="302" y2="148" marker-end="url(#ar)" marker-start="url(#ar)"/>
+              <text class="d-label" x="294" y="108" style="text-anchor:end">traspasos</text>
+            </svg>
+            <figcaption><b>En red:</b> se pasan la tarea entre sí; hay un agente de entrada.</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Con supervisor</th><th>En red</th></tr></thead>
+            <tbody>
+              <tr><td><b>Quién reparte</b></td><td>Un agente delega tareas en los demás.</td><td>Los agentes se transfieren tareas entre sí.</td></tr>
+              <tr><td><b>Quién responde al usuario</b></td><td><b>Solo uno</b> (el supervisor).</td><td>El agente que tenga la tarea en ese momento.</td></tr>
+              <tr><td><b>Relación entre workers</b></td><td>Operan <b>aislados</b> unos de otros.</td><td>Se comunican directamente.</td></tr>
+              <tr><td><b>Requisito clave</b></td><td>Un supervisor que sepa a quién delegar.</td><td>Elegir un <b>agente inicial por defecto</b>.</td></tr>
+              <tr><td><b>Riesgo</b></td><td>Cuello de botella en el supervisor.</td><td>Difícil de rastrear; traspasos en círculo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Aquí el harness hace aún más: decide <b>quién ve qué contexto</b>, registra cada traspaso y evita bucles. Repasa los patrones base en la <a href="index.html#paso-7">hoja 1, paso 7</a>.</p>
+
+        <h3>MCP: Model Context Protocol</h3>
+        <ul class="bullets">
+          <li>Es el <b>estándar actual</b> para conectar modelos con herramientas y fuentes de datos externas.</li>
+          <li>Un <b>servidor MCP</b> expone herramientas o datos (p. ej., una base de datos, un CRM, archivos); el harness actúa como <b>cliente</b> y se las ofrece al modelo.</li>
+          <li><b>Ventaja:</b> una herramienta se escribe una vez y la puede usar cualquier harness compatible, en vez de una integración a la medida para cada uno.</li>
+          <li>Encaja en el bloque <b>🔧 Herramientas</b>, pero las barandillas siguen siendo trabajo del harness: qué servidores se permiten y qué acciones piden aprobación.</li>
+        </ul>
+        <div class="callout analogy"><span class="ico">🔌</span><p><b>Analogía:</b> MCP es como el USB-C de los agentes: un mismo conector para enchufar muchas herramientas distintas, sin un cable especial para cada aparato.</p></div>
+
+        <div class="quiz">
+          <div class="q">En un sistema con supervisor, ¿quién le responde al usuario?</div>
+          <div class="opts">
+            <button data-why="No: en este patrón los workers no hablan con el usuario.">Cualquier worker que termine primero.</button>
+            <button data-ok data-why="¡Correcto! Solo un agente responde al usuario; los workers operan aislados.">Solo un agente: el supervisor.</button>
+            <button data-why="No: eso describe mejor al patrón en red.">El agente que tenga la tarea en ese momento.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="module-foot">
+          <button class="btn done-btn" aria-pressed="false">Marcar como completado</button>
+          <a class="btn primary" href="#glosario">Ir al glosario →</a>
+        </div>
+      </section>
+
+      <!-- ================= GLOSARIO ================= -->
+      <section class="module" id="glosario">
+        <div class="module-head">
+          <div class="step-badge">A</div>
+          <div>
+            <div class="kicker">Consulta</div>
+            <h2>Glosario del harness</h2>
+            <p>Los términos de esta hoja, en una frase.</p>
+          </div>
+        </div>
+        <input class="search" id="gloss-search" type="search" placeholder="Buscar un término…" aria-label="Buscar en el glosario">
+        <div class="gloss">
+          <div><b>Agent harness</b><span>Software que rodea al modelo: herramientas, memoria, estado, ejecución, barandillas y observabilidad.</span></div>
+          <div><b>Agente = Modelo + Harness</b><span>El modelo razona; el harness le permite actuar, recordar y seguir reglas.</span></div>
+          <div><b>System prompt</b><span>Instrucción inicial que dice al modelo qué hacer; es una parte del harness.</span></div>
+          <div><b>Llamada sin estado</b><span>Petición a la API que no recuerda nada de las anteriores.</span></div>
+          <div><b>Estado</b><span>En qué punto va la tarea: pasos hechos, resultados, decisiones.</span></div>
+          <div><b>Ventana de contexto</b><span>Cuánto texto puede leer el modelo en una llamada.</span></div>
+          <div><b>Desbordamiento de contexto</b><span>Cuando el historial ya no cabe en la ventana y hay que resumir o recortar.</span></div>
+          <div><b>Entorno de ejecución</b><span>Donde se corre código o acciones, normalmente aislado (sandbox).</span></div>
+          <div><b>Observabilidad</b><span>Logs, trazas y métricas para saber qué hizo el agente y por qué.</span></div>
+          <div><b>Traza</b><span>Registro paso a paso de una ejecución: entrada, decisión, herramienta y resultado.</span></div>
+          <div><b>Posentrenamiento</b><span>Ajuste del modelo después del entrenamiento base, a veces con su harness en el bucle.</span></div>
+          <div><b>Contexto de esquemas</b><span>Tablas y columnas que el agente de datos debe conocer antes de consultar.</span></div>
+          <div><b>Control de acceso por roles</b><span>Permisos según quién es el usuario o el agente (RBAC).</span></div>
+          <div><b>Worker</b><span>Agente que ejecuta una parte del trabajo por encargo de un supervisor.</span></div>
+          <div><b>Agente inicial por defecto</b><span>En un sistema en red, el que recibe primero el pedido.</span></div>
+          <div><b>MCP</b><span>Model Context Protocol: estándar para conectar modelos con herramientas y datos.</span></div>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>Referencias</b></p>
+        <ul>
+          <li>DataCamp — artículo sobre <i>agent harness</i> (base de esta hoja).</li>
+          <li>LangChain — definición “si no eres el modelo, eres el harness”.</li>
+          <li>Anthropic — <i>Model Context Protocol</i> (modelcontextprotocol.io).</li>
+        </ul>
+        <p>Notas personales de estudio, redactadas con mis propias palabras, ejemplos y analogías. Versión en texto en el <a href="https://github.com/JavierDataAnalyst/Agentes-de-IA">repositorio</a>. <a href="index.html">← Volver a la hoja 1</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/flashcards.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
