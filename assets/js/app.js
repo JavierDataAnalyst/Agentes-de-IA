@@ -189,6 +189,25 @@
     }));
   });
 
+  /* ---------- Clasificar (p. ej., ¿MCP o A2A?) ---------- */
+  $$(".sorter").forEach(box => {
+    const rows = $$(".sort-row", box);
+    const paint = () => {
+      const answered = rows.filter(r => r.dataset.pick);
+      const good = answered.filter(r => r.dataset.pick === r.dataset.ans).length;
+      $(".sort-score", box).textContent = answered.length < rows.length
+        ? "Llevas " + good + " de " + answered.length + " bien. Faltan " + (rows.length - answered.length) + "."
+        : (good === rows.length ? "¡Perfecto! " + good + "/" + rows.length + " 🎉" : good + "/" + rows.length + " correctas. Revisa las marcadas con ✗.");
+    };
+    rows.forEach(r => $$("button", r).forEach(b => b.addEventListener("click", () => {
+      $$("button", r).forEach(x => x.setAttribute("aria-pressed", x === b));
+      r.dataset.pick = b.dataset.v;
+      r.classList.toggle("ok", b.dataset.v === r.dataset.ans);
+      r.classList.toggle("no", b.dataset.v !== r.dataset.ans);
+      paint();
+    })));
+  });
+
   /* ---------- Checklist de construcción ---------- */
   const checks = store.get("ag-build", {});
   $$(".build-steps input[type=checkbox]").forEach((c, i) => {

@@ -367,6 +367,15 @@ footer ul { padding-left: 18px; }
 .bullets li { position: relative; padding: 10px 14px 10px 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .bullets li::before { content: ""; position: absolute; left: 15px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
+/* Ejercicio de clasificar */
+.sorter { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 18px 16px; margin: 20px 0; }
+.sort-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.sort-row span { font-size: 15px; }
+.sort-row.ok span::after { content: " ✓"; color: var(--ok); font-weight: 700; }
+.sort-row.no span::after { content: " ✗"; color: var(--bad); font-weight: 700; }
+.sort-row.no button[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); }
+.sort-score { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .layout { grid-template-columns: 1fr; }
@@ -388,7 +397,7 @@ footer ul { padding-left: 18px; }
   .progress-track { width: 60px; }
   .brand small { display: none; }
   .page-switch { display: none; }
-  .decider .q-row { flex-direction: column; align-items: flex-start; }
+  .decider .q-row, .sort-row { flex-direction: column; align-items: flex-start; }
   .module-head { gap: 12px; }
   .step-badge { width: 40px; height: 40px; font-size: 16px; }
 }

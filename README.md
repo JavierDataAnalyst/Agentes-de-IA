@@ -2,7 +2,7 @@
 Mejorar con confianza tus flujos de trabajo usando la tecnología adecuada; implementando potentes agentes donde se necesita inteligencia real y adaptación.
 
 > 🌐 **Versión web interactiva, paso a paso:** https://javierdataanalyst.github.io/Agentes-de-IA/
-> Incluye un simulador del ciclo TAO, un asistente para decidir si necesitas un agente, ejercicios y más de 110 tarjetas de repaso tipo Anki que cambian en cada visita. Es una guía educativa: explica cómo funcionan los agentes, no es un tutorial para desplegarlos.
+> Incluye un simulador del ciclo TAO, un asistente para decidir si necesitas un agente, ejercicios y más de 120 tarjetas de repaso tipo Anki que cambian en cada visita. Es una guía educativa: explica cómo funcionan los agentes, no es un tutorial para desplegarlos.
 
 ---
 
@@ -38,6 +38,7 @@ Mejorar con confianza tus flujos de trabajo usando la tecnología adecuada; impl
 **Parte V · El agent harness** (hoja 2 de la web: [harness.html](https://javierdataanalyst.github.io/Agentes-de-IA/harness.html))
 
 17. [El agent harness: todo lo que rodea al modelo](#17-el-agent-harness-todo-lo-que-rodea-al-modelo)
+18. [Protocolos: MCP y A2A](#18-protocolos-mcp-y-a2a)
 
 [Referencias](#referencias)
 
@@ -668,10 +669,44 @@ flowchart LR
 - **Datos:** acceso a SQL y Python, contexto de esquemas antes de consultar y límites de permisos sobre producción.
 - **Empresa:** autenticación, auditoría, aprobaciones, control de acceso por roles (p. ej., AWS AgentCore, Microsoft Agent Framework).
 
-**Multiagente y MCP**
+**Multiagente**
 - **Con supervisor:** un agente delega; los workers operan aislados; solo uno responde al usuario.
 - **En red:** los agentes se transfieren tareas entre sí; hay que elegir un agente inicial por defecto.
-- **MCP (Model Context Protocol):** el estándar actual para conectar modelos con herramientas y datos; el harness actúa como cliente de servidores MCP.
+
+## 18. Protocolos: MCP y A2A
+
+**El problema.** Conectar un agente a sus fuentes de datos se parece a cargar el teléfono viajando: en cada país hay otro enchufe. Sin estándar, cada fuente pide su propio adaptador y con N apps y M fuentes terminas con hasta N × M integraciones.
+
+**MCP (Model Context Protocol)**: estándar abierto y universal para conectar la IA con los datos. Elimina las integraciones a la medida por cada fuente.
+
+```mermaid
+flowchart LR
+  subgraph H[Anfitrión MCP]
+    C1[Cliente MCP]
+    C2[Cliente MCP]
+    C3[Cliente MCP]
+  end
+  C1 <--> S1[Servidor MCP] <-->|HTTPS| W[(Internet)]
+  C2 <--> S2[Servidor MCP] <-->|TCP| D[(Base de datos SQL)]
+  C3 <--> S3[Servidor MCP] <-->|NFS| F[(Sistema de archivos)]
+```
+
+| | Con MCP | Sin framework |
+|---|---|---|
+| Idea | Estándar para conectar IA y datos | Integración a la medida por fuente |
+| Herramientas | Descubrimiento dinámico (“integrar una vez”) | Codificadas de forma estática |
+| Modelos | Agnóstico al LLM | A menudo hay que refactorizar por LLM |
+| Seguridad | Estandarizada | Distinta en cada integración |
+
+**A2A (Agent-to-Agent)**: protocolo estándar para la comunicación entre agentes. Cada agente publica una **agent card** con sus capacidades; un **client agent** la lee y le encarga una tarea a un **remote agent**.
+
+| | MCP | A2A |
+|---|---|---|
+| Conecta | IA ↔ datos y herramientas | Agente ↔ agente |
+| Expone | Las herramientas disponibles | Las capacidades de cada agente |
+| Componentes | Host, cliente, servidor | Agent card, client agent, remote agent |
+
+> No compiten: MCP es vertical (un agente baja a sus datos) y A2A es horizontal (agentes que se coordinan). Un sistema puede usar los dos.
 
 ---
 

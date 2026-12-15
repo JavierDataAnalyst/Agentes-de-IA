@@ -142,8 +142,21 @@ window.FLASHCARDS = {
     { tipo: "Concepto", q: "¿Cómo se reparten las tareas en un multiagente en red?", a: "Los agentes se transfieren tareas entre sí." },
     { tipo: "Concepto", q: "¿Qué hay que definir sí o sí en un sistema en red?", a: "Un agente inicial por defecto que reciba el pedido." },
     { tipo: "Comparación", q: "¿Riesgo típico del supervisor vs de la red?", a: "Supervisor: cuello de botella. Red: difícil de rastrear y traspasos en círculo." },
-    { tipo: "Concepto", q: "¿Qué es MCP?", a: "Model Context Protocol: el estándar actual para conectar modelos con herramientas y fuentes de datos." },
-    { tipo: "Concepto", q: "En MCP, ¿quién es servidor y quién cliente?", a: "El servidor MCP expone herramientas o datos; el harness es el cliente que se las ofrece al modelo." },
-    { tipo: "Analogía", q: "¿Con qué se compara MCP?", a: "Con el USB-C: un mismo conector para muchas herramientas." }
+    { tipo: "Concepto", q: "¿Qué hace el harness de más en un sistema multiagente?", a: "Decide quién ve qué contexto, registra cada traspaso y evita bucles." }
+  ],
+  "h-7": [
+    { tipo: "Concepto", q: "¿Qué es MCP?", a: "Model Context Protocol: un estándar abierto y universal para conectar la IA con datos y herramientas." },
+    { tipo: "Analogía", q: "¿Por qué conectar fuentes de datos se parece a cargar el teléfono viajando?", a: "Porque cada fuente trae su propio “enchufe”; sin estándar necesitas un adaptador distinto para cada una. MCP es el enchufe universal." },
+    { tipo: "Concepto", q: "¿Qué elimina MCP?", a: "La necesidad de crear una integración personalizada para cada fuente de datos." },
+    { tipo: "Concepto", q: "¿Cuáles son los tres componentes de MCP?", a: "Anfitrión (host), cliente MCP y servidor MCP." },
+    { tipo: "Concepto", q: "¿Qué hace un servidor MCP?", a: "Envuelve una fuente (web, SQL, archivos) y expone sus herramientas de forma estándar." },
+    { tipo: "Caso", q: "En el diagrama, ¿qué son HTTPS, TCP y NFS?", a: "Los protocolos con que cada servidor habla con su recurso (internet, base de datos, archivos). Entre cliente y servidor se habla MCP." },
+    { tipo: "Comparación", q: "Tres ventajas de MCP frente a no usar framework.", a: "Descubrimiento dinámico de herramientas (integrar una vez), agnóstico al LLM y seguridad estandarizada." },
+    { tipo: "Comparación", q: "Dos problemas de las integraciones sin framework.", a: "Las herramientas se codifican de forma estática y a menudo hay que refactorizar para cada LLM." },
+    { tipo: "Concepto", q: "¿Qué es A2A?", a: "Agent-to-Agent: protocolo estándar para la comunicación entre agentes." },
+    { tipo: "Concepto", q: "¿Cuáles son los componentes de A2A?", a: "Agent card, client agent y remote agent." },
+    { tipo: "Concepto", q: "¿Qué es una agent card?", a: "La tarjeta de presentación de un agente: expone sus capacidades y cómo contactarlo." },
+    { tipo: "Comparación", q: "MCP expone ___; A2A expone ___.", a: "MCP expone las herramientas disponibles; A2A expone las capacidades de cada agente." },
+    { tipo: "¿Verdadero o falso?", q: "“MCP y A2A compiten: hay que elegir uno.”", a: "Falso: se complementan. MCP conecta un agente con sus datos (vertical); A2A conecta agentes entre sí (horizontal)." }
   ]
 };
